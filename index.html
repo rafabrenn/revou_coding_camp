@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settings-panel">
+            <div class="settings-header">
+                <h3>Settings</h3>
+                <button id="close-settings" class="btn btn-outline btn-small">✕</button>
+            </div>
+            <div class="settings-content">
+                <div class="setting-group">
+                    <label for="user-name" class="setting-label">Your Name:</label>
+                    <input type="text" id="user-name" placeholder="Enter your name" maxlength="20" class="setting-input">
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">Theme:</label>
+                    <div class="theme-toggle">
+                        <button id="light-theme" class="btn btn-outline btn-small theme-btn active">☀️ Light</button>
+                        <button id="dark-theme" class="btn btn-outline btn-small theme-btn">🌙 Dark</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Button -->
+        <button id="settings-btn" class="settings-btn" title="Settings">
+            <span>⚙️</span>
+        </button>
+
+        <header class="header">
+            <h1>Productivity Dashboard</h1>
+            <p class="subtitle">Stay focused, stay organized, stay productive</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Greeting Section -->
+            <section class="card greeting-card">
+                <div class="greeting-content">
+                    <div id="greeting-text" class="greeting-text"></div>
+                    <div id="current-time" class="current-time"></div>
+                    <div id="current-date" class="current-date"></div>
+                </div>
+            </section>
+
+            <!-- Focus Timer Section -->
+            <section class="card timer-card">
+                <div class="card-header">
+                    <h2>Focus Timer</h2>
+                    <span class="card-icon">⏱️</span>
+                </div>
+                
+                <!-- Timer Settings -->
+                <div class="timer-settings">
+                    <label for="timer-minutes" class="timer-setting-label">Duration (minutes):</label>
+                    <div class="timer-setting-controls">
+                        <button id="timer-minus" class="btn btn-outline btn-small">-</button>
+                        <input type="number" id="timer-minutes" class="timer-input" value="25" min="1" max="120">
+                        <button id="timer-plus" class="btn btn-outline btn-small">+</button>
+                    </div>
+                </div>
+                
+                <div class="timer-display">
+                    <div class="timer-progress">
+                        <div id="timer-progress-bar" class="timer-progress-bar"></div>
+                    </div>
+                    <div id="timer-display" class="timer-time">25:00</div>
+                    <div class="timer-label">Focus Session</div>
+                </div>
+                <div class="timer-controls">
+                    <button id="start-timer" class="btn btn-primary">
+                        <span>▶</span> Start
+                    </button>
+                    <button id="stop-timer" class="btn btn-secondary">
+                        <span>⏸</span> Pause
+                    </button>
+                    <button id="reset-timer" class="btn btn-outline">
+                        <span>↻</span> Reset
+                    </button>
+                </div>
+            </section>
+
+            <!-- To-Do List Section -->
+            <section class="card todo-card">
+                <div class="card-header">
+                    <h2>Today's Tasks</h2>
+                    <div class="todo-header-controls">
+                        <select id="sort-tasks" class="sort-select">
+                            <option value="created">Sort by Created</option>
+                            <option value="alphabetical">Sort A-Z</option>
+                            <option value="completed">Sort by Status</option>
+                        </select>
+                        <span class="card-icon">✓</span>
+                    </div>
+                </div>
+                <div class="todo-input-container">
+                    <input type="text" id="todo-input" placeholder="What needs to be done?" maxlength="100">
+                    <button id="add-todo" class="btn btn-primary">Add Task</button>
+                </div>
+                <div class="todo-stats">
+                    <span id="total-tasks">0 tasks</span>
+                    <span id="completed-tasks">0 completed</span>
+                </div>
+                <div class="todo-container">
+                    <ul id="todo-list" class="todo-list"></ul>
+                    <div class="todo-empty" id="todo-empty" style="display: none;">
+                        <span class="empty-icon">📝</span>
+                        <p>No tasks yet. Add one above to get started!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Links Section -->
+            <section class="card links-card">
+                <div class="card-header">
+                    <h2>Quick Access</h2>
+                    <span class="card-icon">🔗</span>
+                </div>
+                <div class="links-input-container">
+                    <div class="input-group">
+                        <input type="text" id="link-name" placeholder="Website name" maxlength="30">
+                    </div>
+                    <div class="input-group">
+                        <input type="url" id="link-url" placeholder="https://example.com">
+                    </div>
+                    <div class="input-group">
+                        <button id="add-link" class="btn btn-primary">Add Link</button>
+                    </div>
+                </div>
+                <div class="links-container">
+                    <div id="quick-links" class="quick-links"></div>
+                    <div class="links-empty" id="links-empty" style="display: none;">
+                        <span class="empty-icon">🌐</span>
+                        <p>No quick links yet. Add your favorites above!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
